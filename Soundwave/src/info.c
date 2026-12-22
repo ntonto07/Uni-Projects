@@ -18,7 +18,8 @@ void info(wav *Wav){
     
   int x;                /*interger used for each byte of wav file, is usually casted as uint32_t, uint16_t or char*/
   int i;                /*interger used in for loops*/
-  uint big =0;   
+  uint big =0;  
+  int counter = 0; 
 
  /*For loops for fetching bytes and printing the desired output*/
   for (i=0; i<=3;i++){ 
@@ -180,10 +181,10 @@ void info(wav *Wav){
   for (i=0; i<4; i++){
     x = getbytes();
     if (x == -1) break;
-    SizeofData[i] = (uint32_t)x;
+    Wav->SizeofData[i] = (uint32_t)x;
     counter++;
   }
-  big =  Endianchange(SizeofData);
+  big =  Endianchange(Wav->SizeofData);
   printf("size of data chunk: %u\n", big);
   for(uint j=0;j<big;i++){
     x = getbytes();
